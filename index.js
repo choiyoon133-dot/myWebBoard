@@ -30,6 +30,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
 
+// 요청 경로 확인
+app.use((req, res, next) => {
+    console.log(req.method, req.url);
+    next();
+});
+
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
 
